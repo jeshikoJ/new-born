@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hotel New Born – Authentic South Indian Cuisine</title>
+  <meta name="description" content="Hotel New Born offers the finest authentic South Indian cuisine. Taste the tradition with every bite – idli, dosa, biryani, and more. Order now!"/>
+  <meta name="keywords" content="Hotel New Born, South Indian food, dosa, idli, biryani, filter coffee, restaurant"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">🍃</span>
+        <div>
+          <span class="logo-name">Hotel New Born</span>
+          <span class="logo-tagline">Authentic South Indian Cuisine</span>
+        </div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" onclick="toggleNav()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-badge">✨ Established 1995 · Pure Tradition</p>
+      <h1 class="hero-title">
+        <span class="hero-title-main">Hotel New Born</span>
+        <span class="hero-title-sub">Where Every Meal Feels Like Home</span>
+      </h1>
+      <p class="hero-desc">
+        Savour the timeless flavours of authentic South Indian cuisine — crafted with love,
+        spices, and generations of tradition.
+      </p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-primary">
+          <span>Explore Menu</span> <span>🍛</span>
+        </a>
+        <button class="btn btn-secondary" onclick="proceedToOrder()">
+          <span>Order Now</span> <span>📦</span>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Happy Customers Daily</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Menu Items</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Years of Legacy</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES STRIP ===== -->
+  <section class="features-strip">
+    <div class="feature-item">
+      <span class="feature-icon">🌿</span>
+      <div>
+        <strong>100% Fresh</strong>
+        <p>Farm-fresh ingredients daily</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🔥</span>
+      <div>
+        <strong>Made to Order</strong>
+        <p>Cooked fresh every time</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🚚</span>
+      <div>
+        <strong>Fast Delivery</strong>
+        <p>Within 30–45 minutes</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">⭐</span>
+      <div>
+        <strong>Top Rated</strong>
+        <p>4.8 ★ on all platforms</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU SECTION ===== -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-badge">Our Menu</p>
+        <h2 class="section-title">Taste the Tradition</h2>
+        <p class="section-desc">Handcrafted with authentic spices and traditional recipes passed down through generations.</p>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="menu-filters" id="menuFilters">
+        <button class="filter-btn active" data-filter="all" onclick="filterMenu(this, 'all')">All Items</button>
+        <button class="filter-btn" data-filter="breakfast" onclick="filterMenu(this, 'breakfast')">🌅 Breakfast</button>
+        <button class="filter-btn" data-filter="lunch" onclick="filterMenu(this, 'lunch')">☀️ Lunch</button>
+        <button class="filter-btn" data-filter="dinner" onclick="filterMenu(this, 'dinner')">🌙 Dinner</button>
+        <button class="filter-btn" data-filter="snacks" onclick="filterMenu(this, 'snacks')">🍢 Snacks</button>
+        <button class="filter-btn" data-filter="drinks" onclick="filterMenu(this, 'drinks')">☕ Drinks</button>
+        <button class="filter-btn" data-filter="desserts" onclick="filterMenu(this, 'desserts')">🍮 Desserts</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid" id="menuGrid">
+        <!-- Items injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about-section" id="about">
+    <div class="container about-container">
+      <div class="about-image-block">
+        <div class="about-img-main">
+          <img src="images/thali.jpg" alt="South Indian Thali" />
+        </div>
+        <div class="about-badge-card">
+          <span class="badge-year">1995</span>
+          <span class="badge-text">Year Established</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="section-badge">Our Story</p>
+        <h2 class="section-title" style="text-align:left;">Born from Passion, <br/>Rooted in Tradition</h2>
+        <p class="about-text">
+          Hotel New Born was founded with a simple dream: to bring the authentic flavours of South India to every plate. 
+          From humble beginnings in 1995, we have grown into a beloved culinary destination that honours the rich heritage of 
+          Tamil Nadu, Kerala, Karnataka, and Andhra Pradesh cuisines.
+        </p>
+        <p class="about-text">
+          Every dish we serve carries the warmth of traditional recipes, the freshness of locally sourced ingredients, 
+          and the love of our dedicated kitchen team. We believe food is not just sustenance — it is a celebration.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight">
+            <span class="highlight-icon">🌿</span>
+            <div>
+              <strong>Organic Spices</strong>
+              <p>Sourced from local farms</p>
+            </div>
+          </div>
+          <div class="highlight">
+            <span class="highlight-icon">👨‍🍳</span>
+            <div>
+              <strong>Expert Chefs</strong>
+              <p>With 20+ years experience</p>
+            </div>
+          </div>
+          <div class="highlight">
+            <span class="highlight-icon">🏅</span>
+            <div>
+              <strong>Award Winning</strong>
+              <p>Best South Indian Restaurant 2023</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPECIAL SECTION ===== -->
+  <section class="special-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-badge" style="color:#f0c040;">Chef's Special</p>
+        <h2 class="section-title" style="color:#fff;">Today's Specials</h2>
+      </div>
+      <div class="specials-grid">
+        <div class="special-card" id="special-biryani">
+          <div class="special-img">
+            <img src="images/biryani.jpg" alt="Chicken Biryani" />
+            <div class="special-label">🔥 Best Seller</div>
+          </div>
+          <div class="special-info">
+            <h3>Hyderabadi Dum Biryani</h3>
+            <p>Slow-cooked with aromatic spices, saffron, and tender chicken in traditional dum style.</p>
+            <div class="special-footer">
+              <span class="special-price">₹280</span>
+              <button class="add-special-btn" onclick="addToCart('Hyderabadi Dum Biryani', 280, 'dinner', 17)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="special-card" id="special-dosa">
+          <div class="special-img">
+            <img src="images/dosa.jpg" alt="Masala Dosa" />
+            <div class="special-label">⭐ Fan Favourite</div>
+          </div>
+          <div class="special-info">
+            <h3>Crispy Masala Dosa</h3>
+            <p>Golden crispy dosa filled with spiced potato masala, served with sambar and chutneys.</p>
+            <div class="special-footer">
+              <span class="special-price">₹120</span>
+              <button class="add-special-btn" onclick="addToCart('Masala Dosa', 120, 'breakfast', 2)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="special-card" id="special-coffee">
+          <div class="special-img">
+            <img src="images/coffee.jpg" alt="Filter Coffee" />
+            <div class="special-label">☕ Must Try</div>
+          </div>
+          <div class="special-info">
+            <h3>Traditional Filter Coffee</h3>
+            <p>Brewed with authentic decoction, served piping hot in the traditional brass tumbler.</p>
+            <div class="special-footer">
+              <span class="special-price">₹40</span>
+              <button class="add-special-btn" onclick="addToCart('Filter Coffee', 40, 'drinks', 29)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact-section" id="contact">
+    <div class="container contact-container">
+      <div class="contact-info">
+        <p class="section-badge">Get in Touch</p>
+        <h2 class="section-title" style="text-align:left;">Visit Us or<br/>Order Online</h2>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div>
+              <strong>Address</strong>
+              <p>12, Anna Salai, Near Government Hospital,<br/>Chennai – 600 002, Tamil Nadu</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <div>
+              <strong>Phone</strong>
+              <p>+91 98400 12345 | +91 44 2345 6789</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🕐</span>
+            <div>
+              <strong>Hours</strong>
+              <p>Mon – Sun: 6:00 AM – 11:00 PM</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">✉️</span>
+            <div>
+              <strong>Email</strong>
+              <p>info@hotelnewborn.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-block">
+        <h3 class="form-title">Send us a Message</h3>
+        <form class="contact-form" id="contactForm" onsubmit="submitContactForm(event)">
+          <div class="form-group">
+            <label for="contactName">Your Name</label>
+            <input type="text" id="contactName" placeholder="Enter your name" required/>
+          </div>
+          <div class="form-group">
+            <label for="contactPhone">Phone Number</label>
+            <input type="tel" id="contactPhone" placeholder="+91 XXXXX XXXXX" required/>
+          </div>
+          <div class="form-group">
+            <label for="contactMsg">Message</label>
+            <textarea id="contactMsg" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Message 📩</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="logo-icon" style="font-size:2rem;">🍃</span>
+        <span class="logo-name" style="font-size:1.5rem;">Hotel New Born</span>
+        <p>Serving authentic South Indian cuisine with love since 1995.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">📘</a>
+          <a href="#" class="social-link">📸</a>
+          <a href="#" class="social-link">🐦</a>
+          <a href="#" class="social-link">▶️</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Popular Items</h4>
+        <a href="#menu">Idli & Sambar</a>
+        <a href="#menu">Masala Dosa</a>
+        <a href="#menu">Dum Biryani</a>
+        <a href="#menu">Filter Coffee</a>
+      </div>
+      <div class="footer-links">
+        <h4>Timings</h4>
+        <p style="color:#ccc;">Breakfast: 6 AM – 11 AM</p>
+        <p style="color:#ccc;">Lunch: 12 PM – 3 PM</p>
+        <p style="color:#ccc;">Evening: 4 PM – 7 PM</p>
+        <p style="color:#ccc;">Dinner: 7 PM – 11 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Hotel New Born. All rights reserved. Made with ❤️ in Tamil Nadu.</p>
+    </div>
+  </footer>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>🛒 Your Order</h3>
+      <button class="cart-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:0.75rem;color:var(--text-muted);text-align:center;">
+        <span style="font-size:3rem;">🛍️</span>
+        <p style="font-size:1rem;font-weight:500;">Your cart is empty</p>
+        <small style="font-size:0.82rem;">Add items from the menu to get started!</small>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cart-total">
+        <span>GST (5%)</span>
+        <span id="cartGST">₹0</span>
+      </div>
+      <div class="cart-total cart-grand">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%; margin-top:1rem;" onclick="proceedToOrder()">
+        Place Order 🎉
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== ORDER MODAL ===== -->
+  <div class="modal-overlay" id="orderModalOverlay" onclick="closeOrderModal(event)">
+    <div class="order-modal" id="orderModal">
+      <div class="modal-header">
+        <h2>📦 Place Your Order</h2>
+        <button class="modal-close" onclick="closeOrderModalDirect()">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Step 1: Order Details -->
+        <div class="order-step" id="step1">
+          <h3 class="step-title">Step 1: Your Details</h3>
+          <div class="form-group">
+            <label for="orderName">Full Name *</label>
+            <input type="text" id="orderName" placeholder="Enter your full name" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="orderPhone">Phone Number *</label>
+              <input type="tel" id="orderPhone" placeholder="+91 XXXXX XXXXX" required/>
+            </div>
+            <div class="form-group">
+              <label for="orderType">Order Type *</label>
+              <select id="orderType" required>
+                <option value="">Select Type</option>
+                <option value="dine-in">🍽️ Dine In</option>
+                <option value="takeaway">🛍️ Takeaway</option>
+                <option value="delivery">🚚 Home Delivery</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" id="addressGroup" style="display:none;">
+            <label for="orderAddress">Delivery Address *</label>
+            <textarea id="orderAddress" rows="3" placeholder="Enter your full delivery address..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="orderNotes">Special Instructions (Optional)</label>
+            <textarea id="orderNotes" rows="2" placeholder="e.g. Less spicy, extra sambar, etc."></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="goToStep2()">
+            Continue to Order Summary →
+          </button>
+        </div>
+
+        <!-- Step 2: Order Summary -->
+        <div class="order-step" id="step2" style="display:none;">
+          <h3 class="step-title">Step 2: Order Summary</h3>
+          <div class="order-summary-list" id="orderSummaryList"></div>
+          <div class="order-total-block">
+            <div class="order-total-row"><span>Subtotal</span><span id="modalSubtotal">₹0</span></div>
+            <div class="order-total-row"><span>GST (5%)</span><span id="modalGST">₹0</span></div>
+            <div class="order-total-row order-grand-total"><span>Grand Total</span><span id="modalTotal">₹0</span></div>
+          </div>
+          <div class="form-group">
+            <label for="paymentMode">Payment Mode *</label>
+            <select id="paymentMode">
+              <option value="cash">💵 Cash on Delivery / Counter</option>
+              <option value="upi">📱 UPI (GPay / PhonePe / Paytm)</option>
+              <option value="card">💳 Debit / Credit Card</option>
+            </select>
+          </div>
+          <div class="modal-btn-row">
+            <button class="btn btn-secondary" onclick="goBackToStep1()">← Back</button>
+            <button class="btn btn-primary" onclick="confirmOrder()">Confirm Order 🎉</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Confirmation -->
+        <div class="order-step" id="step3" style="display:none;">
+          <div class="order-success">
+            <div class="success-icon">✅</div>
+            <h3>Order Placed Successfully!</h3>
+            <p>Thank you, <strong id="confirmName"></strong>!</p>
+            <div class="order-id-block">
+              <span>Order ID:</span>
+              <strong id="orderId"></strong>
+            </div>
+            <div class="order-message-block" id="orderMessageBlock">
+              <!-- Order message displayed here -->
+            </div>
+            <p class="confirm-note">We will contact you at <strong id="confirmPhone"></strong> shortly.</p>
+            <p class="eta-text">⏱️ Estimated Time: <strong id="etaTime"></strong></p>
+            <div class="modal-btn-row" style="justify-content:center; margin-top:1.5rem;">
+              <button class="btn btn-primary" onclick="closeOrderModalDirect(); resetOrder();">Done 🎊</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NOTIFICATION TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== FLOATING ORDER BUTTON ===== -->
+  <button class="floating-order-btn" id="floatingOrderBtn" onclick="proceedToOrder()" title="Place Order">
+    📦 Order Now
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
